@@ -12,15 +12,21 @@ Each skill encapsulates domain-specific operational workflows, architectural gui
 |---|---|---|
 | **[`bend`](./bend/SKILL.md)** | Formal Systems & Compilers | Programming language combining Lean-like formal proofs, C-level speeds, and massive parallel execution on CPU/CUDA. |
 | **[`bend-formalizer`](./bend-formalizer/SKILL.md)** | Formal Verification | End-to-end mathematical verification workflow: algorithm rewriting in Bend, invariant specification in `LAWS.bend`, and mechanical proofs in `PROOF.bend`. |
+| **[`create-formal-verification-skill`](./create-formal-verification-skill/SKILL.md)** | Formal Verification | Generate a project-local skill that formally verifies critical code (concurrency, retries, state machines, parsers, unsafe code) using the best-fitting verification tool. |
+| **[`create-formal-verification-skill-with-bend`](./create-formal-verification-skill-with-bend/SKILL.md)** | Formal Verification | Generate a project-local skill that formally verifies critical business logic, state machines, financial invariants, or protocols using Bend (`LAWS.bend` and `PROOF.bend`). |
 | **[`dod`](./dod/SKILL.md)** | High-Performance Systems | Data-Oriented Design for performance-critical applications: cache-conscious memory layouts, contiguous buffers, ECS, and vectorization. |
 | **[`dop`](./dop/SKILL.md)** | Data Engineering | Data-Oriented Programming: pure transformations over immutable records, explicit schema validation, and separation of data from logic. |
 | **[`hpc`](./hpc/SKILL.md)** | High-Performance Computing | Principles for scientific and analytical Python pipelines: SIMD vectorization, multiprocessing, memory locality, and fast I/O with NumPy/pandas. |
+| **[`maintain-formal-verification-skill`](./maintain-formal-verification-skill/SKILL.md)** | Formal Verification | Keep a project's formal verification aligned with code changes after merges or refactors: detect drift, update models/properties, rerun checks, and classify failures. |
 | **[`okf`](./okf/SKILL.md)** | Knowledge Representation | Open Knowledge Format (OKF): minimal, human-readable, and agent-parseable markdown/YAML standard for version-controlled domain knowledge. |
+| **[`pr-creator`](./pr-creator/SKILL.md)** | Code Governance & CI | Standardized workflow and formatting guidelines for creating branches and Pull Requests. |
+| **[`pr-creator-with-security-audit`](./pr-creator-with-security-audit/SKILL.md)** | Code Governance & CI | Create a Pull Request only after running a full security audit on the diff, fixing every vulnerability found, and re-auditing until zero vulnerabilities remain. |
 | **[`pr-reviewer`](./pr-reviewer/SKILL.md)** | Code Governance & CI | Automated pull request review assistant: git diff analysis, commit inspection, risk assessment, and structured review generation. |
 | **[`quality-test`](./quality-test/SKILL.md)** | Software Quality & Testing | Comprehensive quality testing guide covering 21 objective dimensions (coverage, mutation, SAST, lint/typecheck, complexity, coupling, and CI quality gates). |
 | **[`security-audit`](./security-audit/SKILL.md)** | Security & Vulnerability Audit | Defensive, source-first security audit and vulnerability research workflow: trust boundary mapping, threat modeling, evidence-based triage, and safe reproduction. |
 | **[`simulate-user-testing`](./simulate-user-testing/SKILL.md)** | QA & Usability | Realistic first-time user simulation framework to uncover onboarding friction, edge cases, UX bottlenecks, and unhandled errors. |
 | **[`top`](./top/SKILL.md)** | Formal Methods & Types | Theorem-Oriented Programming applying the Curry–Howard isomorphism: requirements as theorems, types as propositions, implementations as proofs. |
+| **[`ts-model-checker`](./ts-model-checker/SKILL.md)** | Formal Verification | Pure TypeScript TLA+-style formal model checker (`@ts-model-checker/core`, `worker`, `react`) for safety, deadlock, liveness, trace validation, and `.tla` transpilation. |
 
 ---
 
