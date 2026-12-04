@@ -29,19 +29,17 @@ When asked to formally verify a target codebase/project (e.g., `my-app`), follow
 
 ### 1. Output Directory Structure (Git-Ignored)
 
-Store all generated models and verification reports organized **per target project** inside `ts-model-checker/models/<project-name>/` (which is git-ignored so sensitive business logic or specs are never committed):
+Store all generated models and verification reports inside `<project-name>/models/` (within the target project directory, and ensure `models/` is git-ignored so sensitive business logic or specs are never committed):
 
 ```text
-ts-model-checker/models/
-└── <project-name>/
+<project-name>/
+└── models/
     ├── REPORT.md                 # Consolidated English summary table (Module | Model | Result | Key Finding)
     ├── <ModelName>.formal.json   # Importable VisualSpecIR JSON (loads directly in UI)
     ├── <ModelName>.tla           # Transpiled TLA+ module
     ├── <ModelName>.cfg           # TLC configuration file
     └── <ModelName>.report.json   # VerificationResult output from verifySpec()
 ```
-
-*(If running inside an external repo without access to `ts-model-checker/models/`, save to `<target-repo>/.tsmc-models/` and ensure `.tsmc-models/` is git-ignored.)*
 
 ### 2. Source-to-Formal-Model Steps
 
@@ -51,8 +49,8 @@ ts-model-checker/models/
    - Critical invariants (`□P` — e.g., balance >= 0, stock conservation, mutual exclusion)
    - Liveness goals (`◇P` or `P ~> Q`) and intentional terminal states (`terminalCondition`).
 2. **Build `VisualSpecIR`:** Author the closed-AST `VisualSpecIR` (`schemaVersion: 1`) representing the real code's transitions (including non-atomic read-then-write steps where race conditions can occur).
-3. **Save Importable Artifacts:** Write `<ModelName>.formal.json`, `<ModelName>.tla`, `<ModelName>.cfg`, and `<ModelName>.report.json` into `ts-model-checker/models/<project-name>/`.
-4. **Verify & Generate `REPORT.md` (English):** Run `verifySpec(spec)` on every model and write `ts-model-checker/models/<project-name>/REPORT.md` in **English** containing:
+3. **Save Importable Artifacts:** Write `<ModelName>.formal.json`, `<ModelName>.tla`, `<ModelName>.cfg`, and `<ModelName>.report.json` into `<project-name>/models/`.
+4. **Verify & Generate `REPORT.md` (English):** Run `verifySpec(spec)` on every model and write `<project-name>/models/REPORT.md` in **English** containing:
    - A summary table with columns: `| Module | Model | Result | Key Finding |`
    - For each `INVARIANT_VIOLATED`, `DEADLOCK`, or `LIVENESS_VIOLATED` result, the shortest counterexample trace mapped back to exact `file:line` references in the target codebase.
 5. **Visual Inspection (Optional):** Open the playground (`pnpm dev`), click **Import**, and upload `<ModelName>.formal.json` to replay the counterexample visually.
