@@ -1,7 +1,7 @@
 ---
 name: quality-testing
-description: Master guide and objective code quality metrics index. Covers coverage, mutation, regression, E2E, architecture, dependencies, coupling, Martin metrics, connascence, module size, cyclomatic and cognitive complexity, hotspots, duplication, maintainability index, performance, property-based tests, dead code, SAST, linting, type-checking (TypeScript and Python), formal mechanical verification (Bend), and CI quality gates.
-keywords: ["tests", "quality", "coverage", "mutation", "regression", "e2e", "architecture", "coupling", "connascence", "complexity", "cyclomatic", "metrics", "dependencies", "performance", "property-based", "dead-code", "sast", "lint", "type-checking", "typescript", "tsc", "mypy", "formal-verification", "bend", "quality-gate"]
+description: Master guide and objective code quality metrics index. Covers coverage, mutation, regression, Test Impact Analysis (TIA / selective test execution), E2E, architecture, dependencies, coupling, Martin metrics, connascence, module size, cyclomatic and cognitive complexity, hotspots, duplication, maintainability index, performance, property-based tests, dead code, SAST, linting, type-checking (TypeScript and Python), formal mechanical verification (Bend), and CI quality gates.
+keywords: ["tests", "quality", "coverage", "mutation", "regression", "tia", "test-impact-analysis", "selective-testing", "e2e", "architecture", "coupling", "connascence", "complexity", "cyclomatic", "metrics", "dependencies", "performance", "property-based", "dead-code", "sast", "lint", "type-checking", "typescript", "tsc", "mypy", "formal-verification", "bend", "quality-gate"]
 ---
 
 # Quality Testing — Objective Measurement of Code Quality
@@ -45,7 +45,8 @@ Each quality dimension must be:
 ### 5. Dynamic & Executable Tests
 - **[Code Coverage](./tests/test-coverage.md)**: Configuring branch coverage, layer-specific targets, and preventing coverage gaming (`pytest-cov`, `vitest`, `JaCoCo`).
 - **[Mutation Testing](./tests/test-mutation.md)**: Evaluating actual test effectiveness by injecting synthetic faults via `mutmut`, `Stryker`, and `PITest`.
-- **[Regression Testing](./tests/test-regression.md)**: Snapshot testing for API contracts, consumer-driven contract testing with `Pact`, and Test Impact Analysis.
+- **[Regression Testing](./tests/test-regression.md)**: Snapshot testing for API contracts, consumer-driven contract testing with `Pact`, and regression strategies.
+- **[Test Impact Analysis (TIA) / Selective Test Execution](./tests/test-tia.md)**: Testing **only the changed code and its affected dependents** rather than running the entire codebase (`vitest --changed`, `jest --changedSince`, `pytest-testmon`, `turbo`/`nx affected`).
 - **[End-to-End (E2E) Testing](./tests/test-e2e.md)**: Balanced testing pyramid, API-first scenarios, and browser automation with `Playwright`.
 - **[Property-Based Testing](./tests/test-property-based.md)**: Validating universal invariants, roundtrip tests, and failure shrinking with `Hypothesis` and `fast-check`.
 - **[Performance Testing & Benchmarks](./tests/test-performance.md)**: Statistical micro-benchmarks (`pytest-benchmark`), performance budgets, and load testing with `k6`.
@@ -64,7 +65,8 @@ Each quality dimension must be:
 | **Critical Business Rules / Invariant Calculations** | [Property-Based](./tests/test-property-based.md), [Formal Verification (Bend)](./tests/test-formal.md), [Mutation](./tests/test-mutation.md) |
 | **Critical Production Bugs** | [Regression (Snapshots)](./tests/test-regression.md), [Mutation](./tests/test-mutation.md) on the affected module |
 | **Preparing for Scale / High Concurrency** | [Performance](./tests/test-performance.md), [E2E](./tests/test-e2e.md), [Dependencies](./tests/test-dependencies.md) |
-| **Audit and PR Review** | [Quality Gate](./tests/test-quality-gate.md), [Cyclomatic Complexity](./tests/test-cyclomatic-complexity.md), [SAST](./tests/test-sast-security.md) |
+| **Audit and PR Review** | [Quality Gate](./tests/test-quality-gate.md), [Test Impact Analysis (TIA)](./tests/test-tia.md), [Cyclomatic Complexity](./tests/test-cyclomatic-complexity.md), [SAST](./tests/test-sast-security.md) |
+| **Incremental Changes / Large Codebases** | [Test Impact Analysis (TIA)](./tests/test-tia.md), [Lint & Typecheck](./tests/test-lint-typecheck.md) |
 
 ---
 
@@ -81,6 +83,7 @@ Phase 4 (Rigor & Scale)   ───► Benchmarks/Load, Property-Based, Formal V
 
 ## Agent Instructions
 1. **Consult the dedicated subskill document** before implementing tests or metrics in a specific technical area.
-2. **Type Check and Linter come first**: Any static typing breakdown invalidates higher-level metric reliability.
-3. **Use the Bend skill when formal mathematical proof of critical algorithms is required**.
-4. **Automate everything in the CI pipeline**: Any test or metric that is not automatically executed on each PR will eventually be abandoned by the team.
+2. **Apply Test Impact Analysis (TIA) / Selective Test Execution by default**: Test **only the changed code and its impacted dependents**, not the entire codebase, unless global configuration, shared fixtures, or release-gate requirements demand a full-suite run.
+3. **Type Check and Linter come first**: Any static typing breakdown invalidates higher-level metric reliability.
+4. **Use the Bend skill when formal mathematical proof of critical algorithms is required**.
+5. **Automate everything in the CI pipeline**: Any test or metric that is not automatically executed on each PR will eventually be abandoned by the team.

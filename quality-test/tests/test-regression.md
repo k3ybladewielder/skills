@@ -8,7 +8,7 @@ Validates that existing functionality continues to work without regressions afte
 | Strategy | Ideal Scenario | Advantage / Trade-off |
 |----------|----------------|-----------------------|
 | **Re-run All** | Fast builds (< 10 min) | Simplicity; linear computational overhead |
-| **Test Impact Analysis (TIA)** | Monorepos and extensive suites | Executes solely tests affected by the PR diff |
+| **[Test Impact Analysis (TIA)](./test-tia.md)** | Monorepos and extensive suites | Executes solely tests affected by the PR diff |
 | **Snapshot Testing** | API schemas, JSON responses, and payloads | Immediate alerts against accidental contract modifications |
 | **Contract Testing (Pact)** | Microservice architectures | Ensures interoperability without requiring remote services running |
 | **Golden File Testing** | Compilers, parsers, and data pipelines | Compares produced output against verified canonical files |
